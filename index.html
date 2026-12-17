@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>پلِ دوستی | بازی تعاملی و صدا‌دار آموزشی</title>
+
+  <style>
+    /* =========================================================
+       استایل‌های کاملاً داخلی (۱۰۰٪ بدون نیاز به اینترنت و فیلترشکن)
+       طراحی موبایل‌محور، گرم و کودک‌پسند (کلاس هنر و پل مقوایی)
+       ========================================================= */
+    :root {
+      --bg-1: #fffbeb;
+      --bg-2: #fef3c7;
+      --bg-3: #e0f2fe;
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --sky-500: #0ea5e9;
+      --sky-600: #0284c7;
+      --sky-700: #0369a1;
+      --sky-900: #0c4a6e;
+      --wood-50: #fffbeb;
+      --wood-100: #fef3c7;
+      --wood-200: #fde68a;
+      --wood-300: #fcd34d;
+      --wood-500: #f59e0b;
+      --wood-600: #d97706;
+      --wood-700: #b45309;
+      --wood-900: #78350f;
+      --mint-50: #ecfdf5;
+      --mint-100: #d1fae5;
+      --mint-300: #6ee7b7;
+      --mint-500: #10b981;
+      --mint-600: #059669;
+      --mint-700: #047857;
+      --mint-900: #064e3b;
+      --coral-50: #fff1f2;
+      --coral-100: #ffe4e6;
+      --coral-200: #fecdd3;
+      --coral-300: #fda4af;
+      --coral-500: #f43f5e;
+      --coral-600: #e11d48;
+      --coral-700: #be123c;
+      --ink: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: linear-gradient(165deg, var(--bg-3) 0%, var(--bg-1) 52%, var(--bg-2) 100%);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.75;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    @keyframes bridgePieceDrop {
+      0% { opacity: 0; transform: translateY(-22px) scale(0.85); }
+      70% { opacity: 1; transform: translateY(2px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .piece-added {
+      animation: bridgePieceDrop 0.45s ease-out forwards;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .game-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 5px 0 rgba(12, 74, 110, 0.22);
+    }
+    .game-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(12, 74, 110, 0.22);
+    }
+    .game-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    /* نوار کنترل صوتی ثابت بالای صفحه (پخش دوباره صدا + قطع موسیقی) */
+    .audio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--sky-200);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(12, 74, 110, 0.08);
+    }
+
+    .audio-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--sky-900);
+      white-space: nowrap;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-audio {
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-audio:active {
+      transform: scale(0.96);
+    }
+
+    .btn-replay {
+      background: var(--sky-100);
+      color: var(--sky-900);
+      border: 1.5px solid var(--sky-500);
+    }
+    .btn-music {
+      background: var(--wood-100);
+      color: var(--wood-900);
+      border: 1.5px solid var(--wood-500);
+    }
+    .btn-music.muted {
+      background: #f1f5f9;
+      color: #64748b;
+      border-color: #cbd5e1;
+    }
+
+    /* چیدمان اصلی صفحات */
+    .page-wrap {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-box {
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
+      border: 3px solid var(--sky-500);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 14px 32px rgba(12, 74, 110, 0.14), inset 0 0 0 3px var(--wood-100);
+    }
+
+    /* ==================== صفحه ثبت‌نام ==================== */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .hero-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9, #fbbf24);
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--sky-900);
+    }
+
+    .hero-subtitle {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--wood-700);
+      margin-top: 2px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--sky-900);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--sky-50);
+      border: 2px solid var(--sky-200);
+      border-radius: 16px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-input:focus, .form-select:focus {
+      border-color: var(--sky-500);
+      background: #ffffff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 380px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(270deg, var(--sky-600), var(--sky-500));
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-mint {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(270deg, var(--mint-600), var(--mint-500));
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-warm {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(270deg, var(--wood-600), var(--wood-500));
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-counselor {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--wood-50);
+      border: 1.5px solid var(--wood-300);
+      color: var(--wood-900);
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    .error-box {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--coral-700);
+      background: var(--coral-50);
+      border: 1px solid var(--coral-200);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    /* ==================== صحنه مصور پل مقوایی ==================== */
+    .bridge-stage {
+      width: 100%;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 68%, #fde68a 100%);
+      border: 2.5px solid var(--wood-300);
+      padding: 10px 10px 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bridge-progress-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--sky-900);
+    }
+
+    .bridge-pills {
+      display: flex;
+      gap: 4px;
+      direction: ltr;
+    }
+    .bridge-pill {
+      width: 18px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(12, 74, 110, 0.16);
+      transition: background 0.3s, transform 0.3s;
+    }
+    .bridge-pill.done {
+      background: var(--mint-500);
+      transform: scaleY(1.2);
+    }
+
+    /* ==================== جعبه راوی و متن مرحله ==================== */
+    .narrator-bubble {
+      background: linear-gradient(270deg, var(--sky-50), #ffffff);
+      border: 2px solid var(--sky-200);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .narrator-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--wood-100);
+      border: 2px solid var(--wood-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .narrator-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--sky-900);
+      line-height: 1.85;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--sky-600);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* ==================== دکمه‌های درشت گزینه‌ها ==================== */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      padding: 14px 14px;
+      border-radius: 18px;
+      border: 2.5px solid var(--sky-200);
+      background: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: 0 4px 0 rgba(12, 74, 110, 0.1);
+      transition: transform 0.12s, border-color 0.2s, background 0.2s;
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .opt-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: var(--sky-100);
+      color: var(--sky-700);
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .opt-btn.opt-correct {
+      background: var(--mint-500);
+      border-color: var(--mint-700);
+      box-shadow: 0 4px 0 rgba(4, 120, 87, 0.3);
+    }
+    .opt-btn.opt-correct .opt-letter {
+      background: #ffffff;
+      color: var(--mint-700);
+    }
+    .opt-btn.opt-correct .opt-label {
+      color: #ffffff;
+    }
+
+    .opt-btn.opt-wrong {
+      background: var(--coral-500);
+      border-color: var(--coral-700);
+      box-shadow: 0 4px 0 rgba(190, 18, 60, 0.28);
+    }
+    .opt-btn.opt-wrong .opt-letter {
+      background: #ffffff;
+      color: var(--coral-700);
+    }
+    .opt-btn.opt-wrong .opt-label {
+      color: #ffffff;
+    }
+
+    .opt-btn.opt-correct-reveal {
+      background: var(--mint-50);
+      border-color: var(--mint-500);
+    }
+    .opt-btn.opt-correct-reveal .opt-letter {
+      background: var(--mint-500);
+      color: #ffffff;
+    }
+    .opt-btn.opt-correct-reveal .opt-label {
+      color: var(--mint-900);
+    }
+
+    /* ==================== بخش چیستان‌ها ==================== */
+    .riddle-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .riddle-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-hint {
+      flex: 1;
+      min-width: 120px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--wood-100);
+      color: var(--wood-900);
+      border: 2px solid var(--wood-300);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .btn-show-choices {
+      flex: 1;
+      min-width: 140px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--sky-100);
+      color: var(--sky-900);
+      border: 2px solid var(--sky-500);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    /* کادر بازخورد و راهنمایی */
+    .feedback-box {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.8;
+    }
+    .feedback-ok {
+      background: var(--mint-100);
+      color: var(--mint-900);
+      border: 2px solid var(--mint-300);
+    }
+    .feedback-hint {
+      background: var(--wood-100);
+      color: var(--wood-900);
+      border: 2px dashed var(--wood-500);
+    }
+    .feedback-wrong {
+      background: var(--coral-50);
+      color: var(--coral-700);
+      border: 2px solid var(--coral-200);
+    }
+
+    .stage-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .one-try-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--wood-100);
+      color: var(--wood-900);
+      border: 1px solid var(--wood-300);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .end-score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .end-score-box {
+      border-radius: 16px;
+      padding: 10px 8px;
+      border: 2px solid var(--sky-200);
+      background: var(--sky-50);
+    }
+    .end-score-box.mint {
+      border-color: var(--mint-300);
+      background: var(--mint-50);
+    }
+    .end-score-box.coral {
+      border-color: var(--coral-200);
+      background: var(--coral-50);
+    }
+    .end-score-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sky-700);
+    }
+    .end-score-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--sky-900);
+      margin-top: 2px;
+    }
+
+    /* ==================== صفحه پایان بازی ==================== */
+    .end-quote-box {
+      background: var(--wood-50);
+      border: 2px solid var(--wood-300);
+      border-right: 5px solid var(--wood-500);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--wood-900);
+      line-height: 1.9;
+      margin: 12px 0;
+    }
+
+    .quran-card {
+      background: var(--mint-50);
+      border: 2px solid var(--mint-300);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 10px 0 12px;
+      text-align: center;
+    }
+
+    .quran-arabic {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--mint-900);
+      margin-bottom: 4px;
+    }
+
+    .quran-tr {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--mint-700);
+    }
+
+    .designer-footer {
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(270deg, var(--sky-900), var(--sky-700));
+      color: var(--wood-100);
+      border: 1.5px solid var(--wood-300);
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(12, 74, 110, 0.16);
+    }
+
+    /* ==================== مودال رمز و پنل مشاور ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 320px;
+      background: #ffffff;
+      border: 2.5px solid var(--sky-500);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      letter-spacing: 6px;
+      font-size: 20px;
+      font-weight: 900;
+      border-radius: 16px;
+      border: 2px solid var(--sky-200);
+      background: var(--sky-50);
+      padding: 10px;
+      margin: 12px 0 8px;
+      outline: none;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-sm-sky {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--sky-600);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .btn-sm-gray {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .btn-sm-coral {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--coral-600);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .dash-panel {
+      width: 100%;
+      max-width: 860px;
+      max-height: 92dvh;
+      background: #ffffff;
+      border: 2.5px solid var(--sky-500);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .dash-header {
+      background: linear-gradient(270deg, var(--sky-700), var(--sky-500));
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dash-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .dash-toolbar {
+      padding: 12px 16px;
+      background: var(--sky-50);
+      border-bottom: 1px solid var(--sky-200);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dash-kpis {
+      display: flex;
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--sky-200);
+      border-radius: 14px;
+      padding: 6px 14px;
+      text-align: center;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky-700);
+    }
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--sky-900);
+    }
+
+    .dash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-csv {
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--mint-600);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-clear {
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--coral-100);
+      color: var(--coral-700);
+      border: 1px solid var(--coral-300);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .dash-table-wrap {
+      flex: 1;
+      overflow: auto;
+      padding: 12px 16px;
+    }
+
+    table.dash-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      min-width: 580px;
+    }
+    table.dash-table thead tr {
+      background: var(--sky-100);
+      color: var(--sky-900);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    table.dash-table th, table.dash-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--sky-100);
+      font-size: 13px;
+    }
+
+    .score-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--mint-100);
+      color: var(--mint-900);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- نوار صوتی ثابت در تمام صفحات بازی -->
+  <header class="audio-bar">
+    <div class="audio-brand">
+      <span>🌉</span>
+      <span>پلِ دوستی</span>
+    </div>
+    <div class="audio-controls">
+      <button id="replay-voice-btn" type="button" class="btn-audio btn-replay">
+        <span>🔊</span>
+        <span>پخش دوبارهٔ صدا</span>
+      </button>
+      <button id="toggle-music-btn" type="button" class="btn-audio btn-music">
+        <span>🎵</span>
+        <span id="music-btn-label">قطع موسیقی</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+
+    <!-- ==================== صفحه ۰: ثبت‌نام دانش‌آموز ==================== -->
+    <section id="screen-register" class="animate-pop">
+      <div class="hero-header">
+        <div class="hero-avatar animate-float">
+          <!-- تصویر SVG پل مقوایی و دوستی -->
+          <svg viewBox="0 0 100 100" width="76" height="76" aria-label="پل دوستی">
+            <rect x="12" y="64" width="76" height="10" rx="4" fill="#d97706" stroke="#ffffff" stroke-width="2.5"/>
+            <rect x="20" y="68" width="12" height="18" rx="3" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
+            <rect x="68" y="68" width="12" height="18" rx="3" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
+            <path d="M18 64 Q50 28 82 64" fill="none" stroke="#fef3c7" stroke-width="5" stroke-linecap="round"/>
+            <path d="M50 48 C50 48 40 42 40 36 C40 33 42.5 31 45 31 C47.2 31 49 32.5 50 34 C51 32.5 52.8 31 55 31 C57.5 31 60 33 60 36 C60 42 50 48 50 48 Z" fill="#f43f5e" stroke="#ffffff" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <h1 class="hero-title">پلِ دوستی</h1>
+        <p class="hero-subtitle">بر اساس داستان «کاش آن حرف را نمی‌زدم!» • ویژه ۷ تا ۱۲ سال 🌉🎨💛</p>
+      </div>
+
+      <div class="card-box">
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="student-name" class="form-label">نام و نام خانوادگی</label>
+            <input id="student-name" type="text" class="form-input" placeholder="مثلاً: آرش کریمی" required />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="student-school" class="form-label">نام مدرسه</label>
+              <select id="student-school" class="form-select" required>
+                <option value="نبوت">دبستان نبوت</option>
+                <option value="۱۷ شهریور">دبستان ۱۷ شهریور</option>
+                <option value="سایر">سایر مدارس</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="student-grade" class="form-label">پایه تحصیلی</label>
+              <select id="student-grade" class="form-select" required>
+                <option value="اول">پایه اول</option>
+                <option value="دوم">پایه دوم</option>
+                <option value="سوم" selected>پایه سوم</option>
+                <option value="چهارم">پایه چهارم</option>
+                <option value="پنجم">پایه پنجم</option>
+                <option value="ششم">پایه ششم</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="register-error" class="error-box hidden">
+            لطفاً نام و نام خانوادگی خود را وارد کنید.
+          </p>
+
+          <button type="submit" class="game-btn btn-primary">
+            <span>شروع داستان پلِ دوستی</span>
+            <span>🌉✨</span>
+          </button>
+        </form>
+
+        <button id="open-counselor-btn" type="button" class="btn-counselor">
+          📊 پنل مشاور / مشاهده نمرات دانش‌آموزان
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== صفحه ۱: شروع داستان با راوی ==================== -->
+    <section id="screen-intro" class="hidden animate-pop">
+      <div class="card-box">
+        <span class="step-badge">🎨 داستان «کاش آن حرف را نمی‌زدم!»</span>
+
+        <!-- تصویر ساده و کودکانه کلاس هنر، تخته کلاس و پل مقوایی خم‌شده -->
+        <div class="bridge-stage" style="margin-bottom: 14px;">
+          <svg viewBox="0 0 360 165" width="100%" aria-label="کلاس هنر و پل مقوایی خم‌شده">
+            <!-- تخته سبز کلاس هنر -->
+            <rect x="88" y="8" width="184" height="54" rx="8" fill="#14532d" stroke="#b45309" stroke-width="3"/>
+            <text x="180" y="28" font-size="11" font-weight="bold" fill="#fef08a" text-anchor="middle">کار گروهی • کلاس هنر</text>
+            <text x="180" y="47" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">دوستی مثل یک پل است 💛</text>
+
+            <!-- میز کلاس هنر -->
+            <rect x="0" y="124" width="360" height="41" fill="#d97706" opacity="0.25"/>
+            <rect x="14" y="98" width="68" height="40" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>
+            <rect x="278" y="98" width="68" height="40" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>
+            <!-- پل مقوایی خم‌شده -->
+            <path d="M74 102 Q180 134 286 102" fill="none" stroke="#b45309" stroke-width="11" stroke-linecap="round"/>
+            <path d="M74 102 Q180 134 286 102" fill="none" stroke="#f59e0b" stroke-width="5" stroke-dasharray="10 6" stroke-linecap="round"/>
+            <!-- کتاب روی پل -->
+            <g transform="translate(154, 86) rotate(-8)">
+              <rect x="0" y="0" width="52" height="22" rx="4" fill="#0284c7" stroke="#0c4a6e" stroke-width="2"/>
+              <line x1="6" y1="6" x2="46" y2="6" stroke="#bae6fd" stroke-width="2"/>
+            </g>
+            <!-- آرش و امیرعلی -->
+            <circle cx="48" cy="70" r="16" fill="#fed7aa" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="43" cy="68" r="2" fill="#1e293b"/>
+            <circle cx="53" cy="68" r="2" fill="#1e293b"/>
+            <path d="M42 78 Q48 73 54 78" fill="none" stroke="#be123c" stroke-width="2"/>
+            <text x="48" y="123" font-size="11" font-weight="bold" fill="#0c4a6e" text-anchor="middle">آرش</text>
+
+            <circle cx="312" cy="70" r="16" fill="#fed7aa" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="307" cy="68" r="2" fill="#1e293b"/>
+            <circle cx="317" cy="68" r="2" fill="#1e293b"/>
+            <path d="M306 78 Q312 74 318 78" fill="none" stroke="#0369a1" stroke-width="2"/>
+            <text x="312" y="123" font-size="11" font-weight="bold" fill="#0c4a6e" text-anchor="middle">امیرعلی</text>
+          </svg>
+        </div>
+
+        <div class="narrator-bubble" style="margin-bottom: 16px;">
+          <div class="narrator-icon">🎙️</div>
+          <p id="intro-narration-text" class="narrator-text"></p>
+        </div>
+
+        <button id="start-play-btn" type="button" class="game-btn btn-mint">
+          <span>بزن بریم پل را بسازیم!</span>
+          <span>🔨🌉</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== صفحه ۲: مراحل بازی (۶ سؤال + ۳ چیستان) ==================== -->
+    <section id="screen-play" class="hidden animate-pop">
+      <!-- نمایشگر زنده پل مقوایی که با هر پاسخ درست یک تکه به آن اضافه می‌شود -->
+      <div class="bridge-stage" style="margin-bottom: 12px;">
+        <div class="bridge-progress-bar">
+          <span id="bridge-count-label">تکه‌های پلِ دوستی: ۰ از ۹</span>
+          <div id="bridge-pills" class="bridge-pills"></div>
+        </div>
+
+        <svg id="bridge-svg" viewBox="0 0 360 142" width="100%" aria-label="ساخت پل مقوایی">
+          <!-- پس‌زمینه میز کلاس هنر -->
+          <rect x="0" y="110" width="360" height="32" fill="#0ea5e9" opacity="0.16"/>
+          <!-- دو تکیه‌گاه سمت راست و چپ -->
+          <rect x="10" y="78" width="52" height="48" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>
+          <rect x="298" y="78" width="52" height="48" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>
+
+          <!-- تکه ۱: پایه چپ -->
+          <g id="bp-1" class="hidden">
+            <rect x="92" y="84" width="18" height="42" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+          </g>
+          <!-- تکه ۲: پایه وسط -->
+          <g id="bp-2" class="hidden">
+            <rect x="171" y="84" width="18" height="42" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+          </g>
+          <!-- تکه ۳: پایه راست -->
+          <g id="bp-3" class="hidden">
+            <rect x="250" y="84" width="18" height="42" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+          </g>
+          <!-- تکه ۴: مقوای اول عرشه -->
+          <g id="bp-4" class="hidden">
+            <rect x="58" y="74" width="84" height="14" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+          </g>
+          <!-- تکه ۵: مقوای وسط عرشه -->
+          <g id="bp-5" class="hidden">
+            <rect x="138" y="74" width="84" height="14" rx="4" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>
+          </g>
+          <!-- تکه ۶: مقوای سوم عرشه -->
+          <g id="bp-6" class="hidden">
+            <rect x="218" y="74" width="84" height="14" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+          </g>
+          <!-- تکه ۷: چسب و نوار محکم‌کننده -->
+          <g id="bp-7" class="hidden">
+            <rect x="132" y="72" width="16" height="18" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+            <rect x="212" y="72" width="16" height="18" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+          </g>
+          <!-- تکه ۸: قوس زیبا و نرده دوستی -->
+          <g id="bp-8" class="hidden">
+            <path d="M64 74 Q180 22 296 74" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+            <line x1="120" y1="53" x2="120" y2="74" stroke="#059669" stroke-width="3"/>
+            <line x1="180" y1="45" x2="180" y2="74" stroke="#059669" stroke-width="3"/>
+            <line x1="240" y1="53" x2="240" y2="74" stroke="#059669" stroke-width="3"/>
+          </g>
+          <!-- تکه ۹: دو کتاب با خیال راحت روی پل محکم -->
+          <g id="bp-9" class="hidden">
+            <rect x="148" y="54" width="64" height="20" rx="4" fill="#0284c7" stroke="#0c4a6e" stroke-width="2"/>
+            <line x1="156" y1="61" x2="204" y2="61" stroke="#bae6fd" stroke-width="2"/>
+            <rect x="154" y="36" width="52" height="18" rx="4" fill="#059669" stroke="#064e3b" stroke-width="2"/>
+            <line x1="161" y1="42" x2="199" y2="42" stroke="#a7f3d0" stroke-width="2"/>
+            <text x="180" y="24" font-size="15" text-anchor="middle">✨💛✨</text>
+          </g>
+
+          <!-- چهره‌های شاد آرش و امیرعلی -->
+          <circle cx="36" cy="56" r="14" fill="#fed7aa" stroke="#ffffff" stroke-width="2"/>
+          <circle cx="32" cy="54" r="1.8" fill="#1e293b"/>
+          <circle cx="40" cy="54" r="1.8" fill="#1e293b"/>
+          <path d="M31 60 Q36 65 41 60" fill="none" stroke="#047857" stroke-width="2"/>
+          <text x="36" y="106" font-size="10.5" font-weight="bold" fill="#0c4a6e" text-anchor="middle">آرش</text>
+
+          <circle cx="324" cy="56" r="14" fill="#fed7aa" stroke="#ffffff" stroke-width="2"/>
+          <circle cx="320" cy="54" r="1.8" fill="#1e293b"/>
+          <circle cx="328" cy="54" r="1.8" fill="#1e293b"/>
+          <path d="M319 60 Q324 65 329 60" fill="none" stroke="#047857" stroke-width="2"/>
+          <text x="324" y="106" font-size="10.5" font-weight="bold" fill="#0c4a6e" text-anchor="middle">امیرعلی</text>
+        </svg>
+      </div>
+
+      <!-- کارت مرحله جاری (سؤال یا چیستان) -->
+      <div class="card-box">
+        <div class="stage-head-row">
+          <span id="stage-badge" class="step-badge" style="margin-bottom: 0;">مرحله ۱ از ۹</span>
+          <span class="one-try-badge">⚠️ هر مرحله فقط یک بار انتخاب</span>
+        </div>
+
+        <div class="narrator-bubble">
+          <div id="stage-emoji" class="narrator-icon">🎨</div>
+          <h2 id="stage-prompt" class="narrator-text"></h2>
+        </div>
+
+        <!-- بخش گزینه‌های سه‌گزینه‌ای -->
+        <div id="mcq-container" class="options-list hidden"></div>
+
+        <!-- بخش چیستان (تایپ + راهنمایی + دیدن چند گزینه) -->
+        <div id="riddle-container" class="riddle-area hidden">
+          <input id="riddle-input" type="text" class="form-input" placeholder="پاسخ چیستان را اینجا بنویس..." autocomplete="off" />
+
+          <button id="riddle-check-btn" type="button" class="game-btn btn-primary">
+            بررسی پاسخ ✓
+          </button>
+
+          <div class="riddle-tools">
+            <button id="riddle-hint-btn" type="button" class="btn-hint">💡 راهنمایی</button>
+            <button id="riddle-choices-btn" type="button" class="btn-show-choices hidden">📋 دیدن چند گزینه</button>
+          </div>
+
+          <div id="riddle-choices-list" class="options-list hidden"></div>
+        </div>
+
+        <!-- کادر راهنمایی ملایم یا بازخورد پاسخ درست -->
+        <div id="stage-feedback" class="feedback-box hidden"></div>
+
+        <!-- دکمه رفتن به مرحله بعد (فقط پس از پاسخ درست) -->
+        <button id="next-stage-btn" type="button" class="game-btn btn-mint hidden" style="margin-top: 14px;">
+          تکه بعدی پل ⬅️
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== صفحه ۳: پایان بازی و پلِ کامل ==================== -->
+    <section id="screen-end" class="hidden animate-pop">
+      <div class="card-box" style="text-align: center;">
+        <div id="end-icon" style="font-size: 46px; margin-bottom: 6px;" class="animate-float">🌉🏆💛</div>
+        <span id="end-badge" class="step-badge" style="background: var(--mint-600);">پلِ دوستی کامل و محکم شد!</span>
+        <h2 id="end-title" style="font-size: 22px; font-weight: 900; color: var(--sky-900); margin-bottom: 4px;">آفرین دوست مهربان و دانا!</h2>
+        <p id="end-student-info" style="font-size: 13px; font-weight: 700; color: var(--wood-700); margin-bottom: 10px;"></p>
+
+        <div class="end-score-grid">
+          <div class="end-score-box">
+            <div class="end-score-label">تکه‌های ساخته‌شده پل</div>
+            <div id="end-pieces-val" class="end-score-val">۰ از ۹ 🌉</div>
+          </div>
+          <div id="end-score-card" class="end-score-box mint">
+            <div class="end-score-label">نمره نهایی تو</div>
+            <div id="end-score-val" class="end-score-val">۰ از ۹ ⭐</div>
+          </div>
+        </div>
+
+        <!-- تصویر پل کامل‌شده با دو کتاب محکم روی آن -->
+        <div class="bridge-stage" style="margin-bottom: 14px;">
+          <svg viewBox="0 0 360 144" width="100%" aria-label="پل دوستی کامل">
+            <rect x="0" y="114" width="360" height="30" fill="#0ea5e9" opacity="0.18"/>
+            <rect x="10" y="82" width="52" height="48" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>
+            <rect x="298" y="82" width="52" height="48" rx="8" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>
+            <rect x="92" y="88" width="18" height="42" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+            <rect x="171" y="88" width="18" height="42" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+            <rect x="250" y="88" width="18" height="42" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+            <rect x="58" y="78" width="244" height="14" rx="5" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+            <rect x="132" y="76" width="16" height="18" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+            <rect x="212" y="76" width="16" height="18" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+            <path d="M64 78 Q180 26 296 78" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+            <rect x="148" y="58" width="64" height="20" rx="4" fill="#0284c7" stroke="#0c4a6e" stroke-width="2"/>
+            <line x1="156" y1="65" x2="204" y2="65" stroke="#bae6fd" stroke-width="2"/>
+            <rect x="154" y="40" width="52" height="18" rx="4" fill="#059669" stroke="#064e3b" stroke-width="2"/>
+            <line x1="161" y1="46" x2="199" y2="46" stroke="#a7f3d0" stroke-width="2"/>
+            <text x="180" y="25" font-size="16" text-anchor="middle">🌟💛🌟</text>
+            <circle cx="36" cy="60" r="14" fill="#fed7aa" stroke="#ffffff" stroke-width="2"/>
+            <path d="M31 64 Q36 69 41 64" fill="none" stroke="#047857" stroke-width="2"/>
+            <text x="36" y="110" font-size="10.5" font-weight="bold" fill="#0c4a6e" text-anchor="middle">آرش</text>
+            <circle cx="324" cy="60" r="14" fill="#fed7aa" stroke="#ffffff" stroke-width="2"/>
+            <path d="M319 64 Q324 69 329 64" fill="none" stroke="#047857" stroke-width="2"/>
+            <text x="324" y="110" font-size="10.5" font-weight="bold" fill="#0c4a6e" text-anchor="middle">امیرعلی</text>
+          </svg>
+        </div>
+
+        <div class="end-quote-box" id="end-narration-text"></div>
+
+        <!-- پیام قرآنی داستان «کاش آن حرف را نمی‌زدم!» (سوره اسراء، آیه ۵۳) -->
+        <div class="quran-card">
+          <div class="quran-arabic">«وَقُل لِّعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ»</div>
+          <div class="quran-tr">به بندگانم بگو سخنی را بگویند که بهترین باشد. (سوره اسراء، آیه ۵۳)</div>
+        </div>
+
+        <p style="font-size: 12.5px; font-weight: 800; color: var(--mint-700); margin-bottom: 12px;">
+          ✅ نتیجهٔ این دور در کارنامه پنل مشاور ثبت شد.
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <button id="retry-same-student-btn" type="button" class="game-btn btn-warm hidden">
+            شروع دوباره از اول برای گرفتن نمره بهتر 🔄
+          </button>
+          <button id="play-again-btn" type="button" class="game-btn btn-primary">
+            بازی مجدد / دانش‌آموز جدید 👤
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- فوتر دقیق و ثابت مطابق درخواست -->
+    <footer class="designer-footer">
+      طراح اطهر غاله مشاور دبستان های نبوت و هفده شهریور
+    </footer>
+  </main>
+
+  <!-- ==================== مودال رمز عبور پنل مشاور ==================== -->
+  <div id="pin-modal" class="modal-backdrop hidden">
+    <div class="pin-card animate-pop">
+      <div style="font-size: 32px; margin-bottom: 6px;">🔐</div>
+      <h3 style="font-size: 17px; font-weight: 900; color: var(--sky-900);">ورود به پنل مشاور</h3>
+      <input id="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="رمز را وارد کنید" class="pin-input" />
+      <p id="pin-error" class="hidden" style="font-size: 12px; font-weight: 700; color: var(--coral-600); margin-bottom: 6px;">
+        رمز عبور اشتباه است!
+      </p>
+      <div class="btn-row">
+        <button id="pin-submit-btn" type="button" class="game-btn btn-sm-sky">ورود</button>
+        <button id="pin-cancel-btn" type="button" class="btn-sm-gray">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== پنل مشاور و کارنامه دانش‌آموزان ==================== -->
+  <div id="dashboard-modal" class="modal-backdrop hidden">
+    <div class="dash-panel animate-pop">
+      <div class="dash-header">
+        <div>
+          <h3 style="font-size: 16px; font-weight: 900;">📊 پنل مشاور و کارنامه «پلِ دوستی»</h3>
+          <p style="font-size: 11px; color: var(--wood-100); font-weight: 600;">
+            طراح اطهر غاله مشاور دبستان های نبوت و هفده شهریور
+          </p>
+        </div>
+        <button id="close-dashboard-btn" type="button" class="dash-close">✕</button>
+      </div>
+
+      <div class="dash-toolbar">
+        <div class="dash-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">تعداد شرکت‌کنندگان</div>
+            <div id="dash-total-count" class="kpi-val">۰</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">میانگین نمره (از ۹)</div>
+            <div id="dash-avg-score" class="kpi-val">۰</div>
+          </div>
+        </div>
+
+        <div class="dash-actions">
+          <button id="export-csv-btn" type="button" class="game-btn btn-csv">📥 دریافت فایل اکسل (CSV)</button>
+          <button id="clear-data-btn" type="button" class="btn-clear">🗑️ پاک کردن اطلاعات</button>
+        </div>
+      </div>
+
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>ردیف</th>
+              <th>نام دانش‌آموز</th>
+              <th>مدرسه</th>
+              <th>پایه</th>
+              <th>تکه‌های پل</th>
+              <th>نمره (از ۹)</th>
+              <th>تاریخ و ساعت</th>
+            </tr>
+          </thead>
+          <tbody id="dash-table-body">
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 24px; color: var(--sky-700); font-weight: 700;">
+                هنوز رکوردی ثبت نشده است.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مودال تایید پاک کردن اطلاعات ==================== -->
+  <div id="confirm-clear-modal" class="modal-backdrop hidden">
+    <div class="pin-card animate-pop" style="border-color: var(--coral-300);">
+      <div style="font-size: 32px; margin-bottom: 6px;">⚠️</div>
+      <h4 style="font-size: 16px; font-weight: 900; color: var(--coral-700); margin-bottom: 6px;">پاک کردن تمام رکوردها؟</h4>
+      <p style="font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 14px;">
+        با تایید این گزینه، تمام سوابق ثبت‌شده دانش‌آموزان حذف خواهد شد.
+      </p>
+      <div class="btn-row">
+        <button id="confirm-clear-yes" type="button" class="btn-sm-coral">بله، پاک شود</button>
+        <button id="confirm-clear-no" type="button" class="btn-sm-gray">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== اسکریپت کامل بازی (۱۰۰٪ آفلاین و بدون فیلترشکن) ==================== -->
+  <script>
+    // =========================================================
+    // ۱. متن راوی و مراحل بازی (۶ سؤال سه‌گزینه‌ای + ۳ چیستان)
+    //    نکته: نام مهارت‌ها پیش از انتخاب دانش‌آموز نشان داده نمی‌شود
+    // =========================================================
+    const INTRO_TEXT =
+      "آرش و امیرعلی در کلاس هنر یک پل مقوایی ساختند. آرش پیش از خشک شدن چسب، کتابی روی پل گذاشت و پل خم شد. آرش عصبانی شد و امیرعلی را سرزنش کرد. امیرعلی از حرف او ناراحت شد. حالا بیا ببینیم چطور می‌شود هم پل مقوایی را دوباره ساخت و هم دل دوستمان را به دست آورد!";
+
+    const END_TEXT =
+      "پل با مقوا، چسب و صبر محکم شد؛ دوستی آرش و امیرعلی هم با گوش دادن، عذرخواهی و همکاری محکم‌تر شد. دفعهٔ بعد که ناراحت شدی، اول مکث کن و بعد بگو: «من از این اتفاق ناراحتم. بیا با هم راه‌حلی پیدا کنیم.»";
+
+    const STAGES = [
+      {
+        kind: "mcq",
+        emoji: "😠",
+        question: "وقتی پل خم شد، آرش چه احساسی داشت؟",
+        options: [
+          "تعجب کرد و خندید.",
+          "ناراحت و عصبانی شد.",
+          "از نتیجهٔ کارش راضی بود."
+        ],
+        correct: 1,
+        retryHint: "یادت هست در داستان چه اتفاقی افتاد؟ وقتی پل مقوایی خم شد، آرش اصلاً خوشحال نبود. دوباره امتحان کن!",
+        feedback: "عصبانی شدن طبیعی است. مهم این است که وقتی عصبانی می‌شویم، چه کاری انجام می‌دهیم."
+      },
+      {
+        kind: "mcq",
+        emoji: "🌬️",
+        question: "آرش خیلی عصبانی است و می‌خواهد همان لحظه حرف بزند. بهتر است اول چه کار کند؟",
+        options: [
+          "فوری بگوید چه کسی مقصر است.",
+          "بدون حرف زدن، کار گروه را برای همیشه رها کند.",
+          "کمی مکث کند و یک نفس آرام بکشد."
+        ],
+        correct: 2,
+        retryHint: "اگر وقتی خیلی عصبانی هستیم فوری حرف بزنیم یا کار را رها کنیم، مشکل بیشتر می‌شود. چه کاری کمک می‌کند آرام شویم؟",
+        feedback: "یک مکث کوتاه کمک می‌کند قبل از حرف زدن، جمله‌ات را انتخاب کنی."
+      },
+      {
+        kind: "mcq",
+        emoji: "💬",
+        question: "اگر جای آرش بودی، کدام جمله را می‌گفتی تا هم ناراحتی‌ات را بیان کنی و هم دوستت را سرزنش نکنی؟",
+        options: [
+          "«از خراب شدن پل ناراحتم. بیا ببینیم چطور درستش کنیم.»",
+          "«پل خراب شد چون تو بلد نیستی پایه بسازی.»",
+          "«دیگه نمی‌ذارم به پل دست بزنی.»"
+        ],
+        correct: 0,
+        retryHint: "دنبال جمله‌ای بگرد که فقط از احساس خودت بگوید و به دوستت نگوید «تقصیر تو بود». دوباره تلاش کن!",
+        feedback: "تو گفتی چه احساسی داری و پیشنهاد دادی با هم مشکل را حل کنید."
+      },
+      {
+        kind: "mcq",
+        emoji: "👂",
+        question: "امیرعلی می‌گوید: «از حرفت ناراحت شدم.» کدام پاسخ نشان می‌دهد آرش به حرفش گوش داده؟",
+        options: [
+          "«بی‌خیال، فقط یه پل بود!»",
+          "«ولی من بیشتر از تو ناراحت شدم!»",
+          "«می‌فهمم حرفم ناراحتت کرد. دوست دارم حرفت را بشنوم.»"
+        ],
+        correct: 2,
+        retryHint: "وقتی دوستمان ناراحت است، بی‌توجهی یا مسابقه گذاشتن در ناراحتی کمکی نمی‌کند. کدام جمله نشان می‌دهد به حرف او اهمیت می‌دهیم؟",
+        feedback: "حتی اگر خودت ناراحتی، می‌توانی به احساس دوستت هم توجه کنی."
+      },
+      {
+        kind: "mcq",
+        emoji: "🌷",
+        question: "کدام جمله برای عذرخواهی آرش بهتر است؟",
+        options: [
+          "«ببخشید، ولی تقصیر خودت بود.»",
+          "«ببخش که سرزنشت کردم. دفعهٔ بعد قبل از حرف زدن مکث می‌کنم.»",
+          "«حالا که پل را درست می‌کنیم، دیگر لازم نیست چیزی بگویم.»"
+        ],
+        correct: 1,
+        retryHint: "عذرخواهی واقعی یعنی بدون بهانه و بدون مقصر دانستن دیگری، اشتباه خودمان را بپذیریم. دوباره انتخاب کن!",
+        feedback: "آرش گفت کدام کارش اشتباه بود و برای دفعهٔ بعد تصمیم بهتری گرفت."
+      },
+      {
+        kind: "mcq",
+        emoji: "🤝",
+        question: "آرش و امیرعلی برای امتحان دوبارهٔ پل چه برنامه‌ای داشته باشند؟",
+        options: [
+          "با هم پایه‌ها را محکم کنند، صبر کنند چسب خشک شود و بعد با یک کتاب شروع کنند.",
+          "همان پل را دوباره با چند کتاب امتحان کنند تا زودتر نتیجه بگیرند.",
+          "هر کدام جداگانه کاری انجام دهند و به هم نگویند چه کرده‌اند."
+        ],
+        correct: 0,
+        retryHint: "یادت هست دفعهٔ قبل چرا پل خم شد؟ چون چسب خشک نشده بود! بهترین برنامه این است که با هم و با صبر پیش بروند.",
+        feedback: "با هم فکر کردند، علت مشکل را پیدا کردند و راه‌حلشان را قدم‌به‌قدم امتحان کردند."
+      },
+      {
+        kind: "riddle",
+        emoji: "⏳",
+        question: "«چند لحظه بیشتر طول نمی‌کشم. وقتی عصبانی هستی، بین ناراحتی‌ات و اولین حرفت جا می‌گیرم. من چی‌ام؟»",
+        hint: "قبل از حرف زدن کمی صبر می‌کنی.",
+        answers: ["مکث", "کمی صبر کردن", "صبر کردن", "صبر", "کمی مکث"],
+        helperOptions: ["مکث", "عجله کردن", "فریاد زدن"],
+        helperCorrect: 0,
+        retryHint: "خیلی نزدیک بودی! می‌توانی دکمهٔ «راهنمایی» را بزنی و دوباره امتحان کنی.",
+        feedback: "آفرین! یک «مکث» کوتاه پیش از حرف زدن، جلوی خیلی از دلخوری‌ها را می‌گیرد."
+      },
+      {
+        kind: "riddle",
+        emoji: "💐",
+        question: "«وقتی می‌فهمم حرفم دل دوستم را شکسته، با من می‌گویم اشتباهم را فهمیده‌ام. یکی از واژه‌هایم «ببخش» است. من چی‌ام؟»",
+        hint: "برای جبران، اول اشتباهم را می‌پذیرم.",
+        answers: ["عذرخواهی", "عذر خواهی", "معذرت‌خواهی", "معذرت خواهی", "ببخشید", "پوزش‌خواهی", "پوزش خواهی"],
+        helperOptions: ["عذرخواهی", "قهر کردن", "سرزنش کردن"],
+        helperCorrect: 0,
+        retryHint: "عجله نکن! دکمهٔ «راهنمایی» کمکت می‌کند خیلی راحت جواب را پیدا کنی.",
+        feedback: "عالی بود! «عذرخواهی» صمیمانه دل شکستهٔ دوستمان را آرام می‌کند."
+      },
+      {
+        kind: "riddle",
+        emoji: "🧩",
+        question: "«در ساختن پل، یکی پایه‌ها را می‌سازد و دیگری روی پل را. دست‌هایمان کارهای متفاوتی می‌کنند، ولی هدفمان یکی است. من چی‌ام؟»",
+        hint: "کار را با هم پیش می‌بریم.",
+        answers: ["همکاری", "هم کاری", "کار گروهی", "با هم کار کردن", "همیاری"],
+        helperOptions: ["همکاری", "تنهایی کار کردن", "لجبازی"],
+        helperCorrect: 0,
+        retryHint: "آفرین به تلاشت! روی «راهنمایی» بزن تا سرنخ خوبی بگیری.",
+        feedback: "فوق‌العاده! با «همکاری» و کار گروهی، هم پل محکم‌تر می‌شود و هم دوستی زیباتر."
+      }
+    ];
+
+    // =========================================================
+    // ۲. سیستم صوتی: موسیقی بی‌کلام بسیار ملایم + راوی صوتی
+    //    صدای موسیقی از صدای راوی کمتر است تا کلمات کاملاً شنیده شوند
+    // =========================================================
+    let audioCtx = null;
+    let musicGain = null;
+    let musicMuted = false;
+    let bgmTimer = null;
+    let bgmStep = 0;
+    let lastSpokenText = "";
+
+    const CALM_NOTES = [
+      392.00, 0, 440.00, 493.88, 0, 440.00, 392.00, 0,
+      329.63, 0, 392.00, 440.00, 0, 392.00, 329.63, 0,
+      293.66, 0, 329.63, 392.00, 0, 329.63, 293.66, 0,
+      329.63, 0, 293.66, 261.63, 0, 0, 261.63, 0
+    ];
+
+    function ensureAudio() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            audioCtx = new AC();
+            musicGain = audioCtx.createGain();
+            // صدای موسیقی بسیار ملایم تا مزاحم صدای راوی نشود
+            musicGain.gain.value = 0.28;
+            musicGain.connect(audioCtx.destination);
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function playSoftNote(freq, vol = 0.03, dur = 1.9) {
+      if (musicMuted || !freq) return;
+      try {
+        ensureAudio();
+        if (!audioCtx || !musicGain) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0004, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0004, now + dur);
+
+        osc.connect(gain);
+        gain.connect(musicGain);
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+      } catch (e) {}
+    }
+
+    function startBackgroundMusic() {
+      ensureAudio();
+      if (bgmTimer) return;
+      bgmTimer = window.setInterval(() => {
+        if (musicMuted) return;
+        const note = CALM_NOTES[bgmStep % CALM_NOTES.length];
+        if (note > 0) playSoftNote(note, 0.028, 1.9);
+        bgmStep++;
+      }, 760);
+    }
+
+    function setMusicDucking(isSpeaking) {
+      if (!audioCtx || !musicGain) return;
+      try {
+        const target = isSpeaking ? 0.11 : 0.28;
+        musicGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.2);
+      } catch (e) {}
+    }
+
+    function sfxPieceAdded() {
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        [523.25, 659.25, 783.99].forEach((f, i) => {
+          const now = audioCtx.currentTime + i * 0.1;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        });
+      } catch (e) {}
+    }
+
+    function sfxGentleHint() {
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(360, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } catch (e) {}
+    }
+
+    // راوی صوتی (Web Speech API) با انتخاب صدای فارسی در صورت وجود
+    function speakText(text) {
+      if (!text) return;
+      lastSpokenText = text;
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'fa-IR';
+        utter.rate = 0.92;
+        utter.pitch = 1.05;
+        utter.volume = 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        const faVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('fa'));
+        if (faVoice) utter.voice = faVoice;
+
+        utter.onstart = () => setMusicDucking(true);
+        utter.onend = () => setMusicDucking(false);
+        utter.onerror = () => setMusicDucking(false);
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    document.getElementById('replay-voice-btn').addEventListener('click', () => {
+      ensureAudio();
+      if (lastSpokenText) speakText(lastSpokenText);
+    });
+
+    document.getElementById('toggle-music-btn').addEventListener('click', () => {
+      ensureAudio();
+      musicMuted = !musicMuted;
+      const btn = document.getElementById('toggle-music-btn');
+      const label = document.getElementById('music-btn-label');
+      btn.classList.toggle('muted', musicMuted);
+      label.textContent = musicMuted ? 'وصل موسیقی' : 'قطع موسیقی';
+      if (!musicMuted) startBackgroundMusic();
+    });
+
+    // =========================================================
+    // ۳. ذخیره‌سازی محلی کارنامه دانش‌آموزان (localStorage)
+    // =========================================================
+    const STORAGE_KEY = 'friendship_bridge_student_records_v1';
+    let studentRecords = [];
+
+    function loadLocalRecords() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            studentRecords = parsed;
+            studentRecords.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          }
+        }
+      } catch (e) {
+        studentRecords = [];
+      }
+      renderDashboardTable();
+    }
+
+    function saveStudentRecord(record) {
+      studentRecords.unshift({ id: 'rec-' + Date.now(), ...record });
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(studentRecords));
+      } catch (e) {}
+      renderDashboardTable();
+    }
+
+    function clearAllStudentRecords() {
+      studentRecords = [];
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      renderDashboardTable();
+    }
+
+    // =========================================================
+    // ۴. وضعیت بازی و توابع کمکی
+    // =========================================================
+    let currentStudent = { name: '', school: 'نبوت', grade: 'سوم' };
+    let currentStageIdx = 0;
+    let bridgePieces = 0;
+    let quizScore = 0;
+    let currentStageLocked = false;
+    const PASSING_SCORE = 7;
+
+    function toFaDigits(num) {
+      return String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function normalizeFa(str) {
+      return String(str || '')
+        .trim()
+        .replace(/ي/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/\u200c/g, ' ')
+        .replace(/\s+/g, ' ');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showScreen(screenId) {
+      ['screen-register', 'screen-intro', 'screen-play', 'screen-end'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== screenId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // ۵. ثبت‌نام و شروع داستان
+    // =========================================================
+    document.getElementById('register-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      ensureAudio();
+      startBackgroundMusic();
+
+      const nameVal = document.getElementById('student-name').value.trim();
+      const schoolVal = document.getElementById('student-school').value;
+      const gradeVal = document.getElementById('student-grade').value;
+      const errEl = document.getElementById('register-error');
+
+      if (!nameVal) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      currentStudent = { name: nameVal, school: schoolVal, grade: gradeVal };
+
+      document.getElementById('intro-narration-text').textContent = INTRO_TEXT;
+      showScreen('screen-intro');
+      speakText(INTRO_TEXT);
+    });
+
+    document.getElementById('start-play-btn').addEventListener('click', () => {
+      startNewAttempt();
+    });
+
+    function startNewAttempt() {
+      ensureAudio();
+      startBackgroundMusic();
+      currentStageIdx = 0;
+      bridgePieces = 0;
+      quizScore = 0;
+      resetBridgeVisuals();
+      showScreen('screen-play');
+      renderCurrentStage();
+    }
+
+    // =========================================================
+    // ۶. مدیریت نمایش پل مقوایی
+    // =========================================================
+    function resetBridgeVisuals() {
+      const pillsEl = document.getElementById('bridge-pills');
+      pillsEl.innerHTML = '';
+      for (let i = 1; i <= STAGES.length; i++) {
+        const bp = document.getElementById('bp-' + i);
+        if (bp) {
+          bp.classList.add('hidden');
+          bp.classList.remove('piece-added');
+        }
+        const pill = document.createElement('span');
+        pill.className = 'bridge-pill';
+        pill.id = 'pill-' + i;
+        pillsEl.appendChild(pill);
+      }
+      document.getElementById('bridge-count-label').textContent = 'تکه‌های پلِ دوستی: ۰ از ۹';
+    }
+
+    function addBridgePiece(pieceNumber) {
+      const bp = document.getElementById('bp-' + pieceNumber);
+      if (bp) {
+        bp.classList.remove('hidden');
+        bp.classList.add('piece-added');
+      }
+      const pill = document.getElementById('pill-' + pieceNumber);
+      if (pill) pill.classList.add('done');
+      document.getElementById('bridge-count-label').textContent =
+        `تکه‌های پلِ دوستی: ${toFaDigits(pieceNumber)} از ۹`;
+    }
+
+    // =========================================================
+    // ۷. رندر هر مرحله (یک سؤال یا یک چیستان در هر بار)
+    // =========================================================
+    function renderCurrentStage() {
+      const st = STAGES[currentStageIdx];
+      currentStageLocked = false;
+
+      const stageLabel = st.kind === 'mcq'
+        ? `سؤال ${toFaDigits(currentStageIdx + 1)} از ۶`
+        : `چیستان ${toFaDigits(currentStageIdx - 5)} از ۳`;
+
+      document.getElementById('stage-badge').textContent =
+        `${stageLabel} • مرحله ${toFaDigits(currentStageIdx + 1)} از ۹`;
+      document.getElementById('stage-emoji').textContent = st.emoji;
+      document.getElementById('stage-prompt').textContent = st.question;
+
+      const mcqBox = document.getElementById('mcq-container');
+      const riddleBox = document.getElementById('riddle-container');
+      const feedbackEl = document.getElementById('stage-feedback');
+      const nextBtn = document.getElementById('next-stage-btn');
+
+      feedbackEl.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+
+      if (st.kind === 'mcq') {
+        riddleBox.classList.add('hidden');
+        mcqBox.classList.remove('hidden');
+        mcqBox.innerHTML = '';
+
+        const letters = ['الف', 'ب', 'ج'];
+        st.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span class="opt-label">${optText}</span>`;
+          btn.addEventListener('click', () => handleMcqAnswer(idx, btn));
+          mcqBox.appendChild(btn);
+        });
+
+        // خواندن متن سؤال و گزینه‌ها توسط راوی
+        const speechText = `${st.question} گزینه الف: ${st.options[0]} گزینه ب: ${st.options[1]} گزینه ج: ${st.options[2]}`;
+        speakText(speechText);
+      } else {
+        mcqBox.classList.add('hidden');
+        riddleBox.classList.remove('hidden');
+
+        const inputEl = document.getElementById('riddle-input');
+        const checkBtn = document.getElementById('riddle-check-btn');
+        const hintBtn = document.getElementById('riddle-hint-btn');
+        const choicesBtn = document.getElementById('riddle-choices-btn');
+        const choicesList = document.getElementById('riddle-choices-list');
+
+        inputEl.value = '';
+        inputEl.disabled = false;
+        checkBtn.disabled = false;
+        hintBtn.disabled = false;
+        choicesBtn.classList.add('hidden'); // پس از کلیک روی راهنمایی ظاهر می‌شود
+        choicesList.classList.add('hidden');
+        choicesList.innerHTML = '';
+
+        speakText(`چیستان: ${st.question}`);
+      }
+    }
+
+    // بررسی پاسخ سؤال سه‌گزینه‌ای (فقط یک بار امکان انتخاب و قفل قطعی)
+    function handleMcqAnswer(selectedIdx, clickedBtn) {
+      if (currentStageLocked) return;
+      currentStageLocked = true;
+
+      const st = STAGES[currentStageIdx];
+      const fb = document.getElementById('stage-feedback');
+      const allBtns = document.querySelectorAll('#mcq-container .opt-btn');
+
+      // قفل فوری تمام گزینه‌ها تا امکان انتخاب مجدد وجود نداشته باشد
+      allBtns.forEach((b) => {
+        b.disabled = true;
+        b.style.pointerEvents = 'none';
+      });
+
+      fb.classList.remove('hidden', 'feedback-hint', 'feedback-ok', 'feedback-wrong');
+
+      if (selectedIdx === st.correct) {
+        quizScore++;
+        bridgePieces++;
+        addBridgePiece(bridgePieces);
+        sfxPieceAdded();
+
+        clickedBtn.classList.add('opt-correct');
+        fb.classList.add('feedback-ok');
+        fb.textContent = `🌟 آفرین! یک تکه به پلِ دوستی اضافه شد. ${st.feedback}`;
+        speakText(st.feedback);
+      } else {
+        sfxGentleHint();
+        clickedBtn.classList.add('opt-wrong');
+        if (allBtns[st.correct]) {
+          allBtns[st.correct].classList.add('opt-correct-reveal');
+        }
+        fb.classList.add('feedback-wrong');
+        fb.textContent = `❌ این پاسخ اشتباه ثبت شد و قابل تغییر نیست. پاسخ درست با رنگ سبز مشخص شده است. ${st.feedback}`;
+        speakText(`این پاسخ اشتباه بود. ${st.feedback}`);
+      }
+
+      const nextBtn = document.getElementById('next-stage-btn');
+      nextBtn.textContent = currentStageIdx === STAGES.length - 1
+        ? 'مشاهده نتیجه و پایان بازی 🏆'
+        : 'مرحله بعد ⬅️';
+      nextBtn.classList.remove('hidden');
+    }
+
+    // بررسی پاسخ تایپی چیستان (ثبت قطعی یک‌باره)
+    function checkRiddleText() {
+      if (currentStageLocked) return;
+      const st = STAGES[currentStageIdx];
+      const inputEl = document.getElementById('riddle-input');
+      const userVal = normalizeFa(inputEl.value);
+      const fb = document.getElementById('stage-feedback');
+
+      if (!userVal) {
+        fb.classList.remove('hidden', 'feedback-ok', 'feedback-wrong');
+        fb.classList.add('feedback-hint');
+        fb.textContent = '💡 اول پاسخ چیستان را بنویس یا روی دکمهٔ «راهنمایی» بزن.';
+        return;
+      }
+
+      const matched = st.answers.some((ans) => {
+        const normAns = normalizeFa(ans);
+        return userVal === normAns || userVal.includes(normAns);
+      });
+
+      finalizeRiddleAttempt(matched, null);
+    }
+
+    function finalizeRiddleAttempt(isCorrect, clickedBtn) {
+      if (currentStageLocked) return;
+      currentStageLocked = true;
+
+      const st = STAGES[currentStageIdx];
+      const fb = document.getElementById('stage-feedback');
+      const choiceBtns = document.querySelectorAll('#riddle-choices-list .opt-btn');
+
+      // قفل کامل ورودی و دکمه‌های چیستان
+      document.getElementById('riddle-input').disabled = true;
+      document.getElementById('riddle-check-btn').disabled = true;
+      document.getElementById('riddle-hint-btn').disabled = true;
+      document.getElementById('riddle-choices-btn').disabled = true;
+      choiceBtns.forEach((b) => {
+        b.disabled = true;
+        b.style.pointerEvents = 'none';
+      });
+
+      fb.classList.remove('hidden', 'feedback-hint', 'feedback-ok', 'feedback-wrong');
+
+      if (isCorrect) {
+        quizScore++;
+        bridgePieces++;
+        addBridgePiece(bridgePieces);
+        sfxPieceAdded();
+        if (clickedBtn) clickedBtn.classList.add('opt-correct');
+
+        fb.classList.add('feedback-ok');
+        fb.textContent = `🌟 آفرین! یک تکه به پلِ دوستی اضافه شد. ${st.feedback}`;
+        speakText(st.feedback);
+      } else {
+        sfxGentleHint();
+        if (clickedBtn) clickedBtn.classList.add('opt-wrong');
+        if (choiceBtns[st.helperCorrect]) {
+          choiceBtns[st.helperCorrect].classList.add('opt-correct-reveal');
+        }
+
+        fb.classList.add('feedback-wrong');
+        fb.textContent = `❌ پاسخ این چیستان اشتباه ثبت شد و قابل تغییر نیست. پاسخ درست «${st.answers[0]}» بود! ${st.feedback}`;
+        speakText(`پاسخ اشتباه بود. جواب درست ${st.answers[0]} است.`);
+      }
+
+      const nextBtn = document.getElementById('next-stage-btn');
+      nextBtn.textContent = currentStageIdx === STAGES.length - 1
+        ? 'مشاهده نتیجه و پایان بازی 🏆'
+        : 'مرحله بعد ⬅️';
+      nextBtn.classList.remove('hidden');
+    }
+
+    document.getElementById('riddle-check-btn').addEventListener('click', checkRiddleText);
+    document.getElementById('riddle-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        checkRiddleText();
+      }
+    });
+
+    // دکمه «راهنمایی» چیستان: نمایش راهنمایی + ظاهر شدن دکمه «دیدن چند گزینه»
+    document.getElementById('riddle-hint-btn').addEventListener('click', () => {
+      if (currentStageLocked) return;
+      const st = STAGES[currentStageIdx];
+      const fb = document.getElementById('stage-feedback');
+      fb.classList.remove('hidden', 'feedback-ok', 'feedback-wrong');
+      fb.classList.add('feedback-hint');
+      fb.textContent = `💡 راهنمایی: ${st.hint}`;
+      const choicesBtn = document.getElementById('riddle-choices-btn');
+      choicesBtn.disabled = false;
+      choicesBtn.classList.remove('hidden');
+      speakText(`راهنمایی: ${st.hint}`);
+    });
+
+    // دکمه «دیدن چند گزینه» برای کمک به بچه‌هایی که تایپ کردن برایشان سخت است
+    document.getElementById('riddle-choices-btn').addEventListener('click', () => {
+      if (currentStageLocked) return;
+      const st = STAGES[currentStageIdx];
+      const listEl = document.getElementById('riddle-choices-list');
+      listEl.innerHTML = '';
+      listEl.classList.remove('hidden');
+
+      const letters = ['الف', 'ب', 'ج'];
+      st.helperOptions.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span class="opt-label">${optText}</span>`;
+        btn.addEventListener('click', () => {
+          if (currentStageLocked) return;
+          document.getElementById('riddle-input').value = optText;
+          finalizeRiddleAttempt(idx === st.helperCorrect, btn);
+        });
+        listEl.appendChild(btn);
+      });
+    });
+
+    document.getElementById('next-stage-btn').addEventListener('click', () => {
+      if (currentStageIdx < STAGES.length - 1) {
+        currentStageIdx++;
+        renderCurrentStage();
+      } else {
+        finishGame();
+      }
+    });
+
+    // =========================================================
+    // ۸. صفحه پایان بازی و ثبت کارنامه
+    // =========================================================
+    function finishGame() {
+      const passed = quizScore >= PASSING_SCORE;
+      if (passed) sfxPieceAdded();
+      else sfxGentleHint();
+
+      let persianDate = '';
+      try {
+        persianDate = new Intl.DateTimeFormat('fa-IR', {
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit'
+        }).format(new Date());
+      } catch (e) {
+        persianDate = new Date().toLocaleString();
+      }
+
+      document.getElementById('end-student-info').textContent =
+        `${currentStudent.name} | مدرسه ${currentStudent.school} | پایه ${currentStudent.grade}`;
+      document.getElementById('end-pieces-val').textContent = `${toFaDigits(bridgePieces)} از ۹ 🌉`;
+      document.getElementById('end-score-val').textContent = `${toFaDigits(quizScore)} از ۹ ⭐`;
+
+      const scoreCard = document.getElementById('end-score-card');
+      const endIcon = document.getElementById('end-icon');
+      const endBadge = document.getElementById('end-badge');
+      const endTitle = document.getElementById('end-title');
+      const endQuote = document.getElementById('end-narration-text');
+      const retryBtn = document.getElementById('retry-same-student-btn');
+
+      scoreCard.classList.remove('mint', 'coral');
+
+      if (passed) {
+        scoreCard.classList.add('mint');
+        endIcon.textContent = '🌉🏆💛';
+        endBadge.textContent = 'پلِ دوستی کامل و محکم شد!';
+        endBadge.style.background = 'var(--mint-600)';
+        endTitle.textContent = 'آفرین دوست مهربان و دانا!';
+        endQuote.textContent = END_TEXT;
+        retryBtn.classList.add('hidden');
+        speakText(END_TEXT);
+      } else {
+        scoreCard.classList.add('coral');
+        endIcon.textContent = '🌱🔧💛';
+        endBadge.textContent = `نیاز به تلاش دوباره (حداقل ${toFaDigits(PASSING_SCORE)} از ۹)`;
+        endBadge.style.background = 'var(--coral-600)';
+        endTitle.textContent = 'پلِ دوستی هنوز کامل نشد!';
+        const retryMsg =
+          `تو به ${toFaDigits(quizScore)} سؤال از ۹ سؤال پاسخ درست دادی. اشکالی ندارد! الان پاسخ‌های درست را یاد گرفتی؛ روی دکمهٔ «شروع دوباره از اول» بزن تا این بار پلِ دوستی را کامل و محکم بسازی!`;
+        endQuote.textContent = retryMsg;
+        retryBtn.classList.remove('hidden');
+        speakText(retryMsg);
+      }
+
+      showScreen('screen-end');
+
+      saveStudentRecord({
+        name: currentStudent.name,
+        school: currentStudent.school,
+        grade: currentStudent.grade,
+        pieces: bridgePieces,
+        score: quizScore,
+        dateTime: persianDate,
+        createdAt: Date.now()
+      });
+    }
+
+    document.getElementById('retry-same-student-btn').addEventListener('click', () => {
+      startNewAttempt();
+    });
+
+    document.getElementById('play-again-btn').addEventListener('click', () => {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      document.getElementById('student-name').value = '';
+      showScreen('screen-register');
+    });
+
+    // =========================================================
+    // ۹. پنل مشاور (رمز 1390 + جدول نمرات + خروجی اکسل CSV)
+    // =========================================================
+    const pinModal = document.getElementById('pin-modal');
+    const pinInput = document.getElementById('pin-input');
+    const pinError = document.getElementById('pin-error');
+    const dashModal = document.getElementById('dashboard-modal');
+
+    document.getElementById('open-counselor-btn').addEventListener('click', () => {
+      pinInput.value = '';
+      pinError.classList.add('hidden');
+      pinModal.classList.remove('hidden');
+      setTimeout(() => pinInput.focus(), 100);
+    });
+
+    document.getElementById('pin-cancel-btn').addEventListener('click', () => {
+      pinModal.classList.add('hidden');
+    });
+
+    function submitCounselorPin() {
+      if (pinInput.value.trim() === '1390') {
+        pinModal.classList.add('hidden');
+        renderDashboardTable();
+        dashModal.classList.remove('hidden');
+      } else {
+        pinError.classList.remove('hidden');
+        sfxGentleHint();
+      }
+    }
+
+    document.getElementById('pin-submit-btn').addEventListener('click', submitCounselorPin);
+    pinInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitCounselorPin();
+    });
+
+    document.getElementById('close-dashboard-btn').addEventListener('click', () => {
+      dashModal.classList.add('hidden');
+    });
+
+    function renderDashboardTable() {
+      const tbody = document.getElementById('dash-table-body');
+      const totalEl = document.getElementById('dash-total-count');
+      const avgEl = document.getElementById('dash-avg-score');
+
+      totalEl.textContent = toFaDigits(studentRecords.length);
+      const sumScore = studentRecords.reduce((acc, r) => acc + (Number(r.score ?? r.firstTryScore) || 0), 0);
+      avgEl.textContent = toFaDigits((sumScore / studentRecords.length).toFixed(1));
+
+      tbody.innerHTML = studentRecords.map((r, i) => {
+        const sc = Number(r.score ?? r.firstTryScore ?? 0);
+        return `
+        <tr>
+          <td style="font-weight:900; color:#0369a1;">${toFaDigits(i + 1)}</td>
+          <td style="font-weight:800;">${escapeHtml(r.name || '-')}</td>
+          <td>${escapeHtml(r.school || '-')}</td>
+          <td>${escapeHtml(r.grade || '-')}</td>
+          <td style="font-weight:700; color:#0284c7;">${toFaDigits(r.pieces ?? sc)} / ۹</td>
+          <td><span class="score-pill">${toFaDigits(sc)} از ۹</span></td>
+          <td style="font-size:12px; color:#475569;" dir="ltr">${escapeHtml(r.dateTime || '-')}</td>
+        </tr>
+      `;
+      }).join('');
+    }
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const headers = ['ردیف', 'نام دانش‌آموز', 'مدرسه', 'پایه', 'تکه‌های پل', 'نمره (از ۹)', 'تاریخ و ساعت'];
+      const rows = studentRecords.map((r, i) => {
+        const sc = r.score ?? r.firstTryScore ?? 0;
+        return [
+          i + 1,
+          `"${(r.name || '').replace(/"/g, '""')}"`,
+          `"${(r.school || '').replace(/"/g, '""')}"`,
+          `"${(r.grade || '').replace(/"/g, '""')}"`,
+          r.pieces ?? sc,
+          sc,
+          `"${(r.dateTime || '').replace(/"/g, '""')}"`
+        ];
+      });
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((row) => row.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'karnameh-pole-doosti.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    const confirmClearModal = document.getElementById('confirm-clear-modal');
+    document.getElementById('clear-data-btn').addEventListener('click', () => {
+      confirmClearModal.classList.remove('hidden');
+    });
+    document.getElementById('confirm-clear-no').addEventListener('click', () => {
+      confirmClearModal.classList.add('hidden');
+    });
+    document.getElementById('confirm-clear-yes').addEventListener('click', () => {
+      clearAllStudentRecords();
+      confirmClearModal.classList.add('hidden');
+    });
+
+    window.onload = function () {
+      loadLocalRecords();
+      // پیش‌بارگذاری لیست صداهای مرورگر برای راوی
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.getVoices();
+        }
+      } catch (e) {}
+    };
+  </script>
+</body>
+</html>
